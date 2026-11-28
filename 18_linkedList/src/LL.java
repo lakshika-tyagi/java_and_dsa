@@ -66,7 +66,7 @@ public class LL {
 
 //    insert using recursion
     public void insertRec(int val ,int index){
-
+        head = insertRec(val,index,head);
     }
     private Node insertRec(int val,int index , Node node){
         if(index == 0){
@@ -74,7 +74,7 @@ public class LL {
             size++;
             return temp;
         }
-        insertRec(val,index--,node.next);
+        node.next = insertRec(val,index-1,node.next);
         return node;
     }
 
@@ -149,10 +149,47 @@ public class LL {
         return val;
     }
 
+    public void bubbleSort(){
+        bubbleSort(size-1,0);
+    }
 
-    private class Node{
-        private int value;
-        private Node next;
+    private void bubbleSort(int row, int col) {
+        if(row == 0){
+            return;
+        }
+        if(col < row){
+            Node first = get(col);
+            Node second = get(col+1);
+
+            if(first.value > second.value){
+//                swap
+                if(first == head){
+                    head = second;
+                    first.next = second.next;
+                    second.next = first;
+                }else if(second == tail){
+                    Node prev = get(col-1);
+                    prev.next = second;
+                    tail = first;
+                    first.next = null;
+                    second.next = first;
+                }else{
+                    Node prev = get(col-1);
+                    prev.next = second;
+                    first.next = second.next;
+                    second.next = first;
+                }
+            }
+            bubbleSort(row , col+1);
+        } else {
+            bubbleSort(row - 1, 0);
+        }
+    }
+
+
+    class Node{
+        int value;
+        Node next;
 
         public Node(int value) {
             this.value = value;
