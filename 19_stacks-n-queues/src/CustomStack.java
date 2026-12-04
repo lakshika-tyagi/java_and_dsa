@@ -23,16 +23,16 @@ public class CustomStack {
         return true;
     }
 
-    private boolean isFull() {
+    public boolean isFull() {
         return ptr == data.length-1;
     }
-    private boolean isEmpty() {
+    public boolean isEmpty() {
         return ptr == -1;
     }
 
-    public int pop() throws Exception {
+    public int pop() throws StackException {
         if(isEmpty()){
-            throw new Exception("cannot pop from an empty stack");
+            throw new StackException("cannot pop from an empty stack");
         }
 //        int removed = data[ptr];
 //        ptr--;
@@ -40,9 +40,9 @@ public class CustomStack {
         return data[ptr--];
     }
 
-    public int peek() throws Exception {
+    public int peek() throws StackException {
         if(isEmpty()){
-            throw new Exception("cannot pop from an empty stack");
+            throw new StackException("cannot pop from an empty stack");
         }
         return data[ptr];
     }
